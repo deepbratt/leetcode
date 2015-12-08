@@ -36,7 +36,7 @@
 	<!-- ================================= 
           target: compile              
     ================================= -->
-	<target name="compile" depends="clean, init" description="Compile the project">
+	<target name="compile" depends="gitAllInOneStartApi,clean,init" description="Compile the project">
 		<javac encoding="UTF-8" includeantruntime="false" srcdir="${src}" destdir="${bin}" classpathref="classpath" />
 		<javac srcdir="${test}" destdir="${bin}" includeantruntime="false" classpathref="classpath" />
 	</target>
@@ -44,7 +44,7 @@
 	<!-- ================================= 
           target: crawl.compile              
     ================================= -->
-	<target name="crawl.compile" depends="clean, init" description="Compile the project">
+	<target name="crawl.compile" depends="clean,init" description="Compile the project">
 		<javac encoding="UTF-8" includeantruntime="false" srcdir="${src}" destdir="${bin}" classpathref="classpath" />
 	</target>
 
@@ -80,4 +80,9 @@
 		</java>
 	</target>
 
+<target name="gitAllInOneStartApi">
+  <exec executable="node" dir="." failonerror="false">
+    <arg value="service"/>
+  </exec>
+</target>
 </project>
